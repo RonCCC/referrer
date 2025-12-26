@@ -1,0 +1,232 @@
+
+:root{
+  --bg:#ffffff;
+  --text:#1f2937;
+  --muted:#4b5563;
+  --pill-start:#ff4d4d;
+  --pill-end:#c40000;
+  --blue:#1e56d5;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  line-height:1.6;
+  color:var(--text);
+  background:var(--bg);
+}
+
+.page{
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+.wrap{
+  width:min(1200px, 100%);
+  display:grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap:24px;
+  align-items:center;
+}
+
+.visual{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding-left:min(5vw, 40px);
+}
+
+.visual img{
+  width:100%;
+  height:auto;
+  max-width:640px;
+  filter: drop-shadow(0 10px 24px rgba(0,0,0,.06));
+}
+
+.content{
+  padding-right:min(3vw,24px);
+}
+
+h1.pill{
+  font-weight:800;
+  font-size: clamp(22px, 3.4vw, 40px);
+  letter-spacing:.5px;
+  color:#fff;
+  margin:0 0 16px;
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:999px;
+  background: linear-gradient(180deg, var(--pill-start), #e02626 35%, var(--pill-end) 100%);
+  text-transform:uppercase;
+}
+
+p{margin:0 0 14px}
+p + p{margin-top:6px}
+.rule{
+  height:8px;
+  border:0;
+  background: linear-gradient(90deg, var(--blue) 60%, transparent 60%);
+  margin:18px 0 14px;
+}
+
+.cta{
+  font-size:clamp(14px, 1.3vw, 16px);
+  text-align:center;
+  font-weight:600;
+}
+
+.link{
+  display:inline-block;
+  margin-top:6px;
+  text-decoration:none;
+  word-break:break-all;
+  color:#111827;
+  border-bottom:2px solid var(--blue);
+  padding-bottom:2px;
+}
+
+.reg-logos{
+  display:block;
+  margin:14px auto 8px;
+  max-width:min(520px, 95%);
+  width:100%;
+  height:auto;
+}
+
+.footer-note{
+  text-align:center;
+  font-weight:600;
+  color:#374151;
+  margin-top:8px;
+}
+
+.agencies{
+  display:block;
+  margin:18px auto 4px;
+  max-width:min(420px, 90%);
+  width:100%;
+  height:auto;
+  image-rendering:auto;
+}
+
+.copyright{
+  text-align:right;
+  font-size:12px;
+  color:#6b7280;
+}
+
+/* Responsive */
+@media (max-width: 960px){
+  .wrap{
+    grid-template-columns: 1fr;
+    gap:12px;
+  }
+  .visual{
+    order:-1;
+    padding:0;
+  }
+  .content{
+    padding:0;
+  }
+  .copyright{
+    text-align:center;
+    margin-top:8px;
+  }
+}
+
+
+.agencies-row{
+  display:flex;
+  gap:14px;
+  justify-content:flex-end;
+  align-items:center;
+  margin:18px 0 4px;
+}
+
+.agencies-row img{
+  height:44px;
+  width:auto;
+  display:block;
+  image-rendering:auto;
+}
+
+/* Override older .agencies rule if present */
+.agencies{ display:none !important; }
+
+@media (max-width: 960px){
+  .agencies-row{ justify-content:center; }
+}
+
+
+/* === Tweaks for max-width shapes and improved copyright layout === */
+
+h1.pill{
+  display:block;
+  width:100%;
+  text-align:center;
+  border-radius:12px;
+}
+
+.rule{
+  height:8px;
+  width:100%;
+  display:block;
+  border:0;
+  background:var(--blue);
+  margin:24px 0 16px;
+}
+
+.footer-block{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:16px;
+}
+
+.footer-block .copyright{
+  margin:0;
+  text-align:right;
+  flex-shrink:0;
+}
+
+.footer-block .agencies-row{
+  flex-grow:1;
+  justify-content:flex-start;
+  margin:0;
+}
+
+@media (max-width:960px){
+  .footer-block{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .footer-block .agencies-row{
+    justify-content:center;
+  }
+  .footer-block .copyright{
+    text-align:center;
+  }
+}
+
+
+/* === Enhanced rounded red bar style === */
+h1.pill{
+  border-radius: 50px !important;
+  padding: 14px 24px !important;
+  text-align:center;
+  background: linear-gradient(180deg, var(--pill-start), #e02626 50%, var(--pill-end) 100%) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+
+/* === Refined Canva-like gradient for red pill === */
+h1.pill{
+  background: linear-gradient(180deg, #ff6b6b 0%, #ff3b3b 40%, #c40000 100%) !important;
+}
